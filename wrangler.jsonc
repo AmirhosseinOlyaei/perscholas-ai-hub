@@ -1,14 +1,10 @@
-/**
- * perscholas-ai-hub: unified Cloudflare Workers Static Assets host for
- * Per Scholas AI Solutions Developer program applications.
- */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "perscholas-ai-hub",
   "compatibility_date": "2026-11-11",
   "workers_dev": true,
   "assets": {
-    "directory": "./public/",
+    "directory": "./.dist/",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },

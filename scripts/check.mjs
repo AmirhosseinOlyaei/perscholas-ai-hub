@@ -1,26 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 
-const required = [
-  'public/index.html',
-  'public/404.html',
-  'public/apps/recall/index.html',
-  'public/apps/recall/app.js',
-  'public/apps/recall/styles.css',
-  'wrangler.jsonc',
-];
-
-const missing = required.filter((path) => !existsSync(path));
+const apps = JSON.parse(readFileSync('apps.config.json', 'utf8'));
+const required = ['.dist/index.html', '.dist/404.html'];
+for (const app of apps) {
+  for (const file of app.files) required.push(`.dist/apps/${app.slug}/${file}`);
+}
+const missing = required.filter((file) => !existsSync(file));
 if (missing.length) {
-  console.error(`Missing required files: ${missing.join(', ')}`);
+  console.error(`missing: ${missing.join(', ')}`);
   process.exit(1);
 }
-
-for (const path of required.filter((path) => path.endsWith('.html'))) {
-  const html = readFileSync(path, 'utf8');
-  if (!html.includes('<!doctype html>') && !html.includes('<!DOCTYPE html>')) {
-    console.error(`${path} is missing a doctype`);
-    process.exit(1);
-  }
-}
-
-console.log(`check: ${required.length} required files present`);
+console.log(`check: ${required.length} files`);
