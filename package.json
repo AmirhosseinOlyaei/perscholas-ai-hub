@@ -1,0 +1,15 @@
+{
+  "name": "perscholas-ai-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Workers Static Assets host for Per Scholas AI Solutions Developer program apps",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.158.0"
+  }
+}
