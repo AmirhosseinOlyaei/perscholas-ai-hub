@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Cloudflare Workers Static Assets host for Per Scholas AI Solutions Developer program apps",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "pnpm build && node scripts/check.mjs",
